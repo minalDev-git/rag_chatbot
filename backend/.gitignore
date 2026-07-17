@@ -1,0 +1,5 @@
+.env
+.venv
+__pycache__/
+# LangChain/Chroma (if generated locally)
+chroma_db/

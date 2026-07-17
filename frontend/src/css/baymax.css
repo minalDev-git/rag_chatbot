@@ -1,0 +1,534 @@
+.robotRoot {
+  position: relative;
+  width: 240px;
+  height: 315px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  .robotRoot {
+    width: 180px;
+    height: 240px;
+  }
+}
+
+/* ================= AURA ================= */
+
+.robotAura {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.35),
+    rgba(37, 99, 235, 0.18),
+    transparent 70%
+  );
+  filter: blur(35px);
+  animation: auraPulse 5s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .robotAura {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* ================= FLOATING RINGS ================= */
+
+.floatingRing {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.ring1 {
+  width: 195px;
+  height: 195px;
+  animation: ringRotate 18s linear infinite;
+}
+
+.ring2 {
+  width: 240px;
+  height: 240px;
+  animation: ringRotateReverse 22s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .ring1 {
+    width: 147px;
+    height: 147px;
+  }
+
+  .ring2 {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* ================= ROBOT ================= */
+
+.robot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation:
+    robotFloat 4.5s ease-in-out infinite,
+    robotDance 3.8s ease-in-out infinite;
+}
+
+/* ================= HEAD ================= */
+
+.robotHead {
+  width: 83px;
+  height: 62px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #ffffff, #edf2f7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow:
+    inset -8px -8px 15px rgba(0, 0, 0, 0.05),
+    0 15px 25px rgba(0, 0, 0, 0.15);
+  z-index: 5;
+  animation: headMove 3.8s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .robotHead {
+    width: 62px;
+    height: 47px;
+    border-radius: 27px;
+    box-shadow:
+      inset -5px -5px 10px rgba(0, 0, 0, 0.05),
+      0 10px 18px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.face {
+  display: flex;
+  align-items: center;
+
+  width: 58px;
+}
+
+.eye {
+  width: 8px;
+  height: 8px;
+
+  background: #151515;
+
+  border-radius: 50%;
+
+  animation: blink 6s infinite;
+}
+
+.connector {
+  flex: 1;
+
+  height: 2px;
+
+  background: #151515;
+}
+
+/* ================= BODY ================= */
+
+.robotBody {
+  margin-top: -5px;
+
+  display: flex;
+  align-items: flex-start;
+}
+
+.torso {
+  width: 104px;
+  height: 131px;
+  border-radius: 53px;
+  position: relative;
+  background: linear-gradient(145deg, #ffffff, #eef3f9);
+  box-shadow:
+    inset -9px -9px 17px rgba(0, 0, 0, 0.05),
+    0 15px 26px rgba(0, 0, 0, 0.14);
+}
+
+@media (max-width: 768px) {
+  .torso {
+    width: 78px;
+    height: 98px;
+    border-radius: 40px;
+    box-shadow:
+      inset -7px -7px 13px rgba(0, 0, 0, 0.05),
+      0 11px 20px rgba(0, 0, 0, 0.14);
+  }
+}
+
+.chestGlow {
+  position: absolute;
+
+  left: 50%;
+  top: 35px;
+
+  transform: translateX(-50%);
+
+  width: 26px;
+  height: 26px;
+
+  border-radius: 50%;
+
+  background: #7c3aed;
+
+  filter: blur(10px);
+
+  opacity: 0.6;
+
+  animation: glowPulse 2s infinite;
+}
+
+.belly {
+  position: absolute;
+
+  left: 50%;
+  top: 60px;
+
+  transform: translateX(-50%);
+
+  width: 72px;
+  height: 72px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ================= ARMS ================= */
+
+.arm {
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 17px;
+}
+
+@media (max-width: 768px) {
+  .arm {
+    width: 23px;
+    margin-top: 13px;
+  }
+}
+
+.leftArm {
+  margin-right: -12px;
+
+  transform-origin: top center;
+
+  animation: leftWave 3.8s ease-in-out infinite;
+}
+
+.rightArm {
+  margin-left: -12px;
+
+  transform-origin: top center;
+
+  animation: rightWave 3.8s ease-in-out infinite;
+}
+
+.upperArm {
+  width: 26px;
+  height: 53px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffff, #edf2f7);
+}
+
+@media (max-width: 768px) {
+  .upperArm {
+    width: 19px;
+    height: 40px;
+    border-radius: 11px;
+  }
+}
+
+.lowerArm {
+  margin-top: -8px;
+  width: 24px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #ffffff, #edf2f7);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .lowerArm {
+    margin-top: -6px;
+    width: 18px;
+    height: 33px;
+    border-radius: 10px;
+  }
+}
+
+.hand {
+  width: 22px;
+  height: 22px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  margin-bottom: -8px;
+}
+
+/* ================= LEGS ================= */
+
+.legs {
+  display: flex;
+
+  margin-top: -18px;
+}
+
+.leg {
+  width: 35px;
+  height: 69px;
+  background: linear-gradient(145deg, #ffffff, #edf2f7);
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .leg {
+    width: 26px;
+    height: 52px;
+    border-radius: 14px;
+  }
+}
+
+.leftLeg {
+  margin-right: 20px;
+}
+
+.rightLeg {
+  margin-left: 20px;
+}
+
+.foot {
+  width: 48px;
+  height: 18px;
+
+  background: #fff;
+
+  border-radius: 30px;
+
+  margin-bottom: -5px;
+}
+
+/* ================= PARTICLES ================= */
+
+.particle {
+  position: absolute;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #7c3aed;
+
+  opacity: 0.5;
+}
+
+.p1 {
+  top: 40px;
+  left: 35px;
+  animation: particle1 7s infinite;
+}
+.p2 {
+  top: 90px;
+  right: 30px;
+  animation: particle2 8s infinite;
+}
+.p3 {
+  bottom: 80px;
+  left: 45px;
+  animation: particle3 6s infinite;
+}
+.p4 {
+  bottom: 30px;
+  right: 40px;
+  animation: particle2 9s infinite;
+}
+.p5 {
+  top: 150px;
+  left: 10px;
+  animation: particle1 10s infinite;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes robotFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes robotDance {
+  0% {
+    rotate: -3deg;
+  }
+
+  25% {
+    rotate: 2deg;
+  }
+
+  50% {
+    rotate: 5deg;
+  }
+
+  75% {
+    rotate: -2deg;
+  }
+
+  100% {
+    rotate: -3deg;
+  }
+}
+
+@keyframes headMove {
+  0%,
+  100% {
+    rotate: -2deg;
+  }
+
+  50% {
+    rotate: 2deg;
+  }
+}
+
+@keyframes leftWave {
+  0%,
+  100% {
+    transform: rotate(20deg);
+  }
+
+  50% {
+    transform: rotate(55deg);
+  }
+}
+
+@keyframes rightWave {
+  0%,
+  100% {
+    transform: rotate(-20deg);
+  }
+
+  50% {
+    transform: rotate(-55deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  47%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  48%,
+  50% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.15);
+  }
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ringRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringRotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes particle1 {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translateY(-35px);
+    opacity: 1;
+  }
+}
+
+@keyframes particle2 {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(25px);
+  }
+}
+
+@keyframes particle3 {
+  0%,
+  100% {
+    transform: translate(-5px, -5px);
+  }
+
+  50% {
+    transform: translate(20px, -30px);
+  }
+}

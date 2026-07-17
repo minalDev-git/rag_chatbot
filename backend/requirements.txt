@@ -1,0 +1,17 @@
+python-dotenv
+fastapi
+langchain
+langchain-chroma
+langchain-community
+langchain-groq
+langchain-huggingface
+langchain-text-splitters
+langchain-experimental
+chromadb
+sentence-transformers
+pypdf
+python-docx
+rank-bm25
+tiktoken
+nltk
+uvicorn

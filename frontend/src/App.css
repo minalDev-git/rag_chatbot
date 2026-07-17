@@ -1,0 +1,7 @@
+.markdown-content p {
+  margin: 0;
+}
+
+.markdown-content p + p {
+  margin-top: 0.85rem;
+}
